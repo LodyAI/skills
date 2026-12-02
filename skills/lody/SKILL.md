@@ -17,6 +17,9 @@ Resolve answers from the fastest authoritative layer instead of guessing:
    - From a terminal: run `lody <group> [sub] --help` (and use the companion `lody-cli` skill when driving the CLI).
    - Published docs: check `https://lody.ai/llms.txt` (curated index + FAQ) or `https://lody.ai/docs/<slug>` (`https://lody.ai/llms-full.txt` contains the full English docs corpus).
 3. **Source-code verification** — When a question hinges on exact UI copy, keyboard bindings, limits, edge-case rules, error codes, or behavior where docs could lag code, follow [references/source-and-troubleshooting.md](references/source-and-troubleshooting.md) to inspect a local Lody checkout or `https://github.com/LodyAI/Lody`. If published docs and current source differ, report what the source implements and note any version caveat.
+4. **Report unresolved gaps via `lody_feedback` MCP** — If you still cannot find a grounded, evidence-backed answer after checking the references, live runtime/docs, and source code, state clearly what could not be verified instead of guessing. When the built-in `lody` MCP server is available, offer to report the missing documentation or product gap to the Lody team:
+   - **Ask the user before submitting** — First ask whether the user would like to submit an anonymized feedback report covering this gap.
+   - **Submit only anonymized gap details** — After user confirmation, call `lody_help({ command: "lody_feedback" })` first (if not already in context), then call `lody_feedback` with a concise, generic description of the unanswered question or missing coverage. Never include verbatim user prompts, conversation content, personal data, workspace/project/file paths, logs, environment values, or secrets (note that Lody still attaches minimal CLI/OS metadata and the authenticated CLI credential owner on submission).
 
 ## Key distinctions
 
