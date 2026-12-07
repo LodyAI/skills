@@ -83,6 +83,7 @@ prerequisites, shared conventions, business rules and the actions to confirm fir
 | Check progress or read a result | Use `session status`, `observe` or `history`; reading does not require sending another prompt. |
 | Run later or repeatedly | Resolve the target and time zone, then use `schedule create --file <draft.json>` (outside a Lody Agent session; inside one, propose via Lody MCP). |
 | Wait for a condition or configure session recovery/maintenance | Use `automation register --file <check.js>` or `automation configure --file <settings.json>` (or Lody MCP `lody_automation` inside a session). |
+| Read, search, edit, or export Today daily outlines | Use `lody today` (`list`, `read`, `search`, `add`, `edit`, `todo`, `mv`, `rm`, `export`), or MCP `lody_today` / `lody_today_edit` inside a Lody session. |
 
 Reuse IDs returned by discovery commands. If several candidates still fit the request,
 ask which one the user means before dispatching. For repository work, resolve the repo
@@ -431,6 +432,10 @@ and `--debug`, and require the local runtime.
 ### Workspace, machines, projects
 
 - `workspace list` lists your workspaces.
+  - `workspace use [workspace|--clear]` persists or clears the default workspace used when
+    `--workspace` and `LODY_WORKSPACE_ID` are omitted.
+  - `workspace members [--workspace] [--offline]` lists workspace members discovered from
+    Today pages and session metadata.
   - `workspace export --out <file> [--workspace] [--offline]` exports a complete,
     re-importable workspace bundle (owners/admins; plaintext containing every conversation
     and attachment). `workspace import <file> [--workspace] [--dry-run] [--yes]` merges a
@@ -461,8 +466,32 @@ and `--debug`, and require the local runtime.
   machine, such as git and PR actions.
 - `sync [--workspace | --all-workspace] [--concurrency 4] [--json|--jsonl]` downloads
   workspace data to this machine.
-- `export [outputDir] [--workspace | --all-workspace] [--no-images] [--offline]` writes
-  sessions to local files.
+- `export [outputDir] [--workspace | --all-workspace] [--only sessions|today|all] [--no-images] [--offline]`
+  writes sessions and/or Today outlines to local files.
+
+### Today daily outlines
+
+- `lody today` reads and edits per-member daily outlines (`lody today --help` for flags).
+  - Read: `today list [--date | --last | --from/--to] [--member | --all-members] [--non-empty]`,
+    `today read [date] [--under <ref>] [--depth <n>] [--limit <n>] [--all]`, and
+    `today search [query] [--todo open|done] [--last 30d] [--all-members]`.
+  - Write: `today add <text> [--under|--before|--after <ref>] [--top] [--todo] [--outline]`,
+    `today edit <ref> <text> [--expect-text <text>] [--allow-drop-mentions]`,
+    `today todo open|done|toggle|clear <ref...>`,
+    `today mv <ref...> (--under <ref|root> | --before <ref> | --after <ref>)` (same page only),
+    and `today rm <ref...> [--recursive]`.
+  - Export: `today export [outputDir] [--format md|json] [--stdout] [--date | --last | --from/--to] [--member | --all-members]`.
+- **Node references**: every node has a canonical deep link
+  `lody://today/<encodedUserId>/<YYYY-MM-DD>?workspace=<workspaceId>&focus=<encodedTreeId>`.
+  Commands accept either that full link or a bare TreeID (`0@1`, scoped by `[date]` and
+  `--member`).
+- **Safety boundaries**:
+  - `today edit` rejects edits that would silently drop existing session/member mentions
+    unless `--allow-drop-mentions` is passed.
+  - Read-only workspace roles (`guest` / `viewer`) cannot write Today notes.
+  - Session mentions inaccessible to the caller are redacted as `[Unavailable session]`.
+  - `--offline` operates against local SQLite state without network sync; in encrypted
+    workspaces, `today export` writes plaintext locally using `0600`/`0700` permissions.
 
 ### Desktop app and review
 
@@ -486,6 +515,8 @@ Confirm before running any of these:
 - `schedule edit`, which changes live automation, and `automation configure`/`cancel`,
   which change session automation state
 - `workspace import`, `workspace export` (writes plaintext conversations and attachments),
+  `today export` in encrypted workspaces (writes plaintext notes locally),
+  `today rm` (especially `--recursive`),
   and `workspace reset-identity` (archives local encrypted-workspace identity)
 - `app reset-cache --hard`
 - `logout`
