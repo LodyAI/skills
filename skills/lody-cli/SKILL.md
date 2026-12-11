@@ -1,22 +1,28 @@
 ---
 name: lody-cli
-description: Drive Lody from a terminal with the `lody` CLI (installed globally or run as `npx lody`) — sessions, schedules, automations, agent configs, Roles, MCP servers, projects, machines, the background runtime, sync/export and review rendering. Use when any agent, inside a Lody session or an external coding agent, needs to hand work to Lody agents, chat with or watch Lody sessions, inspect workspace resources, or manage the Lody runtime on a machine.
+description: Drive Lody from a terminal with the `lody` CLI (installed with the official installer or npm, or run as `npx lody`) — sessions, schedules, automations, agent configs, Roles, MCP servers, projects, machines, the background runtime, sync/export and review rendering. Use when any agent, inside a Lody session or an external coding agent, needs to hand work to Lody agents, chat with or watch Lody sessions, inspect workspace resources, or manage the Lody runtime on a machine.
 ---
 
 # Lody CLI
 
-This guide covers the cloud edition of Lody (distributed via `npm i -g lody` and
-`npx lody`), including its account sign-in and shared workspaces. The open-source local
+This guide covers the cloud edition of Lody (distributed through the official installer,
+and on npm as `lody`), including its account sign-in and shared workspaces. The open-source local
 edition (the default when building from the public repository) is outside this guide's
 scope; do not apply these sign-in prerequisites to it.
 
 ## How to call it
 
-- Installed globally (`npm i -g lody`): run `lody …`.
+- Installed: run `lody …`. The official installer is the recommended way to set up a
+  machine: `curl -fsSL 'https://api.lody.ai/install.sh' | sh -s -- --channel 'stable'` on
+  macOS/Linux, or the PowerShell command shown in Lody's **Add machine** dialog on Windows.
+  It bundles its own Node.js, puts `lody` in `~/.local/bin`, starts the daemon with login
+  autostart, and lets the machine owner update it from Lody. A global npm install
+  (`npm i -g lody`) also provides `lody`, but is only updated locally with `lody upgrade`.
 - Without installing: run `npx lody …`. Every `lody` command in this guide works the same
   way with the `npx` prefix. Inside scripts, use `npx -y lody …` to skip the install
-  prompt.
-- Requires Node.js 22.23.4+ (22.x), 24.22.1+ (24.x), or 26.12.1+ (26.x) on x64/arm64.
+  prompt. Lody cannot update an `npx` run.
+- npm and npx require Node.js 22.23.4+ (22.x), 24.22.1+ (24.x), or 26.12.1+ (26.x) on
+  x64/arm64; the official installer needs no system Node.js.
 - Check which one is available with `lody --version` or `npx -y lody --version`, and stick
   to that form for the whole task.
 
