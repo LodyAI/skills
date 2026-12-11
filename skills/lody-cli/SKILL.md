@@ -144,7 +144,7 @@ through an approved secret channel. Do not paste the key into the conversation.
 | Authorization denied | Report the denial and stop automatic retries. |
 | Network error, auth service unreachable or validation unavailable | Preserve saved credentials, check connectivity and retry after recovery. Do not use logout or cache reset as a network repair. |
 | Non-interactive daemon start requires login | Have the user run `lody login` in a terminal, or use an already available CLI API key or machine connection token through an approved secret channel. Do not ask them to paste secrets into the conversation. |
-| Lody commands work, but the selected agent/provider reports an authentication error | Inspect the selected agent config without `--show-secrets`; follow that agent/provider's authentication instructions on its target machine. Repeating Lody login does not repair provider credentials. |
+| Lody commands work, but the selected agent/provider reports an authentication error | Inspect the selected agent config with `lody agent-config show`; follow that agent/provider's authentication instructions on its target machine. Repeating Lody login does not repair provider credentials. |
 
 Common CLI auth errors are ``Not logged in. Run `lody login` first.``,
 ``CLI token is invalid or expired. Run `lody login` again.``, and
@@ -380,8 +380,9 @@ and `--debug`, and require the local runtime.
 - **Agent configs** say which agent runs, on which machine, with what environment and
   instructions.
   - `agent-config list|get <id>|show [idOrName]` read them.
-    - `show` lists environment variable names only. `--show-secrets` reveals the values;
-      never use it where output is shared.
+    - `show` lists environment variable names only. Saved values stay on the machine and
+      cannot be shown; they can only be replaced or removed.
+    - Only the machine's owner can create, update or delete them, and the machine must be online.
     - Without an argument, `show` uses the current session's agent config.
   - `agent-config create --agent-type <t>` adds one. Optional flags:
     - `--machine`, `--name`, `--description`
