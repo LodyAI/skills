@@ -383,7 +383,7 @@ and `--debug`, and require the local runtime.
     - `show` lists environment variable names only. `--show-secrets` reveals the values;
       never use it where output is shared.
     - Without an argument, `show` uses the current session's agent config.
-  - `agent-config create --agent-type <t>` adds one. Optional flags:
+  - `agent-config create --agent-type <t>` adds one (`lody-agent` selects the built-in Lody Agent runtime). Optional flags:
     - `--machine`, `--name`, `--description`
     - `--env K=V…` or `--env-file`
     - `--prompt` or `--prompt-file`
