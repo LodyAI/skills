@@ -214,7 +214,7 @@ needed.
 | ------------------------------------------- | ------------------ |
 | `session create`, `session chat`, `session cancel` **targeting this machine** | The same commands **targeting another machine** (that machine must be online); `session list/history/show/status/observe/rename/archive/restore/delete` |
 | `agent-config refresh-capabilities` (this machine only) | `workspace list/export/import`, `github list`, `machine list` |
-| `project add/delete`, plain `project list` | `project list --workspace/--machine/--catalog`, `schedule *` |
+| `project add/delete`, plain `project list`, `project worktree` | `project list --workspace/--machine/--catalog`, `schedule *` |
 | `agent-role create/update`, `automation *` | `agent-config` CRUD, `agent-role list/get`, `mcp *`, `sync`, `export` |
 | `operation list` (operations recorded on this machine), `workspace reset-identity`, `dsh plugin` | `feedback` |
 
@@ -466,6 +466,13 @@ and `--debug`, and require the local runtime.
   - `project delete` works only in an interactive terminal, where you pick from a list.
   - `project list` shows this machine's projects.
     `--workspace/--machine/--kind local|github/--catalog` browses the workspace catalog.
+  - `project worktree get|set|clear <project> <setup|cleanup>` selects one script on this
+    machine. Use a registered root path or local project ID from `project list --json`.
+    If multiple workspaces match, pass `--workspace <id>`. Registrations of the same
+    project on this machine share its scripts. Use `--shell bash|powershell` to override
+    the platform default. For example, `lody project worktree set ./demo cleanup --file cleanup.sh`
+    stores the script. Use `--file -` for stdin. Only `get` prints script contents.
+    All three support `--json`. Check `lody project worktree --help` for availability.
 - `dsh plugin <args...> [--agent-config <id>]` runs native `dsh plugin` commands in a
   local DSH Provider's profile (needs the local runtime; pass `--agent-config` when
   non-interactive; do not pass `--profile`).
