@@ -233,7 +233,7 @@ this machine to be registered and online.
   - With no options it signs in through the browser (device flow).
   - `--auth` takes a CLI API key or a machine connection token, for headless machines.
   - `logout` clears the saved sign-in.
-- `start [--auth] [--machine-name] [--cli-types kimi grok claude codex] [--heartbeat-log] [--paired-workspace <account/workspace>]`
+- `start [--auth] [--machine-name] [--cli-types kimi grok claude codex deepseek antigravity devin pi] [--heartbeat-log] [--paired-workspace <account/workspace>]`
   runs the runtime in the foreground. Use it to watch live output, or pass
   `--paired-workspace` to run an already paired encrypted workspace without account login.
 - `daemon start [--auth] [--machine-name] [--skip-auth-check]` runs the runtime in the
