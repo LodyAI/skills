@@ -390,7 +390,7 @@ and `--debug`, and require the local runtime.
       cannot be shown; they can only be replaced or removed.
     - Only the machine's owner can create, update or delete them, and the machine must be online.
     - Without an argument, `show` uses the current session's agent config.
-  - `agent-config create --agent-type <t>` adds one (`lody-agent` selects the built-in Lody Agent runtime). Optional flags:
+  - `agent-config create --agent-type <t>` adds one (`lody-agent` selects the built-in Lody Agent runtime). For Oh My Pi, `--agent-type omp` selects the bundled adapter and requires a user-installed `omp` on the target machine’s `PATH`. Optional flags:
     - `--machine`, `--name`, `--description`
     - `--env K=V…` or `--env-file`
     - `--prompt` or `--prompt-file`
